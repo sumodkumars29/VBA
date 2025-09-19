@@ -1,0 +1,89 @@
+Sub Select_Next_Empty_Row()
+
+'Next Empty Row
+' If there are blanks within the column, the first will be selected.
+
+' Select Cell
+Range("A1").End(xlDown).Offset(1).Select
+
+' Select Entire Row
+'Range("A1").End(xlDown).Offset(1).EntireRow.Select
+
+End Sub
+
+----------------------------------------------------------------------------------------------
+
+Sub Select_Last_Empty_Row()
+
+' Last Empty Row
+' Ignores blanks in the middle of the data set
+
+' Select Cell
+Range("A" & Rows.Count).End(xlUp).Offset(1).Select
+
+' Select Entire Row
+'Range("A" & Rows.Count).End(xlUp).Offset(1).EntireRow.Select
+
+End Sub
+
+----------------------------------------------------------------------------------------------
+
+Sub Input_Value_Last_Empty_Row()
+' TeachExcel.com
+' Put something into the empty cell
+
+Range("A" & Rows.Count).End(xlUp).Offset(1).Value = "Hi"
+
+End Sub
+
+----------------------------------------------------------------------------------------------
+
+Sub Store_Reference_Last_Empty_Row()
+' TeachExcel.com
+' Store the cell reference for use lower in the macro
+
+' Variable to hold the range reference
+Dim nextEmptyCell As Range
+
+Set nextEmptyCell = Range("A" & Rows.Count).End(xlUp).Offset(1)
+
+' Input text
+nextEmptyCell.Value = "Hi Again!"
+
+' Select the entire row
+'nextEmptyCell.EntireRow.Select
+
+End Sub
+----------------------------------------------------------------------------------------------
+
+Sub Find_Next_Empty_Row()
+
+'selects the next empty row
+'ignores blanks inbetween the data set
+Range("A" & Rows.Count).End(xlUp).Offset(1).Select
+
+End Sub
+
+----------------------------------------------------------------------------------------------
+
+' Selecting data from range based on criteria
+
+Sub
+
+a = Thisworkbook.Worksheets("Sheet1").Cells(Rows.Count, 1).End(xlUp).Row
+
+For i = 2 to a
+
+If Worksheets("Sheet1").Cells(i, 3).Value = "Base" Then
+	Worksheets("Sheet1").Cells(i, 1)).Copy
+	Worksheets("Automation").Activate
+	Cells(7, 55) = "BaseIngr"
+	b = Thisworkbook.Worksheets("Automation").Cells(Rows.Count, 55).End(xlUp).Row
+	Worksheets("Automation").Cells(b+1, 55).Paste
+	Worksheets("Ingredients").Activate
+Endif
+Next i
+
+Application.CutCopyMode = False
+Thisworkbook.Worksheets("Sheet1").Cells(1, 2)	
+End Sub

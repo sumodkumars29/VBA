@@ -1,0 +1,63 @@
+Private Sub frmPrices_Initialize()
+
+Dim i As Long
+rownum = frmSizes.TextBox1.Value
+colnum = frmSizes.TextBox2.Value
+
+Dim lbls As Control
+For i = 1 To rownum
+    Set lbls = frmPrice.Controls.Add("Forms.Label.1")
+    With lbls
+    .Caption = "Label" & i
+    .Name = "lbl" & i
+    .Height = 20
+    .Width = 50
+    .Left = 20
+    .Top = 20 * i * 1
+    End With
+Next i
+
+Dim q As Long
+For q = 1 To rownum
+    frmPrice.Controls("lbl" & q) = Range("C8", Range("C8").End(xlToRight))
+Next q
+
+
+'Dim text As Control
+'
+''k = 0
+'For i = 1 To frmSizes.TextBox1.Value
+'   For j = 1 To frmSizes.TextBox2.Value
+'
+'   Set text = frmPrices.Controls.Add("Forms.textbox.1")
+'
+'   With text
+'    'k = k + 1
+'        .Name = "Textbox" & j
+'        .Top = (20 * i)
+'        .Left = 30 * j '+ 30 * (j - 1)
+'        .Width = 25
+'        .Height = 15
+'        .Value = k
+'    End With
+'
+'    Next j
+'
+'Next i
+'
+With frmPrices
+
+    .Width = 800 '(frmSizes.TextBox2.Value) * 40
+    .Height = 500 '(frmSizes.TextBox1.Value) * 40
+
+End With
+'
+'With cmdPricesAdd
+'
+'    .Top = ((frmSizes.TextBox1.Value) * 50) - 100
+'    .Left = ((frmSizes.TextBox2.Value) * 50) - 150
+'End With
+'
+'frmSizes.TextBox1.Value = ""
+'frmSizes.TextBox2.Value = ""
+End Sub

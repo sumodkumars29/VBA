@@ -1,0 +1,29 @@
+Sub DetermineVisualBasicHexColor()
+'PURPOSE: Display Visual Basic HEX Color Code next to each cell's Fill Color
+
+Dim cell As Range
+Dim FillHexColor As String
+
+'Ensure a cell range is selected
+  If TypeName(Selection) <> "Range" Then Exit Sub
+
+'Loop through each cell in selection
+  For Each cell In Selection.Cells
+  
+    'Ensure cell has a fill color
+      If cell.Interior.ColorIndex <> xlNone Then
+      
+        'Get Hex values (values come through in reverse of what we need)
+          FillHexColor = Right("000000" & Hex(cell.Interior.Color), 6)
+        
+        'Convert to the Visual Basic Userform Color Code Format
+          cell.Offset(0, 1).Value = "&H00" & FillHexColor & "&"
+          
+      End If
+      
+  Next cell
+
+'Select just the ActiveCell
+  ActiveCell.Select
+
+End Sub

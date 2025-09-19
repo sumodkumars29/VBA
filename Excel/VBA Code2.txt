@@ -1,0 +1,45 @@
+Private Sub cmdAddDI_Click()
+
+Range("BB:CZ").ClearContents
+
+myVar = ""
+
+For x = 0 To Me.lxbDefaultIngredients.ListCount - 1
+
+    If Me.lxbDefaultIngredients.Selected(x) Then
+        If myVar = "" Then
+            myVar = Me.lxbDefaultIngredients.List(x, 0)
+        Else
+            myVar = myVar & "|" & Me.lxbDefaultIngredients.List(x, 0)
+        End If
+    
+    End If
+    lxbDefaultIngredients.Selected(x) = False
+Next x
+ThisWorkbook.Sheets("Sheet1").Range("E" & Rows.Count).End(xlUp).Offset(1).Value = myVar
+
+Range("BB4") = myVar
+
+ThisWorkbook.Sheets("Sheet1").Range("D" & Rows.Count).End(xlUp).Copy
+
+Range("BB3").PasteSpecial xlPasteValues
+
+Range("BB3").TextToColumns Destination:=Range("BD6"), DataType:=xlDelimited, ConsecutiveDelimiter:=False, Other:=True, OtherChar:="|"
+
+Range("BB4").TextToColumns Destination:=Range("BB1"), DataType:=xlDelimited, ConsecutiveDelimiter:=False, Other:=True, OtherChar:="|"
+
+Range("BB3:BB4").ClearContents
+
+Range("BB1", Range("BB1").End(xlToRight)).Copy
+Range("BB7").PasteSpecial Transpose:=True
+Range("BB1", Range("BB1").End(xlToRight)).ClearContents
+
+Me.Hide
+End Sub
+
+Private Sub cmdRefreshDI_Click()
+Dim x
+    For x = 0 To Me.lxbDefaultIngredients.ListCount - 1
+        If Me.lxbDefaultIngredients.Selected(x) Then Me.lxbDefaultIngredients.Selected(x) = False
+    Next x
+End Sub

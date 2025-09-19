@@ -1,0 +1,16 @@
+Me.Textbox2 = Format(strconv(Me.TextBox2, vbLowerCase))
+Dim sh As Worksheet
+Set sh = Sheets("Sheet1")
+Dim i As Long
+Dim j As Long
+Dim p As Long
+
+For i = 2 To sh.Range("B" & Rows.Count).End(xlUp).Row
+	For x = 1 to Len(sh.Cells(i, 2))
+	p = Me.TextBox2.TextLength
+
+		If LCase(Mid(sh.Cells(i, 2), x, p)) = Me.TextBox2 And Me.TextBox2 <> "" Then
+			Me.ListBox1.AddItem sh.Cells(i, 2)
+		EndIf
+	Next x
+Next i

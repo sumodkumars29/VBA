@@ -1,0 +1,142 @@
+
+
+Private Sub cmdAdd_Click()
+Dim x As String
+
+myVar = UserForm1.TextBox1.Value
+
+Range("A1") = myVar
+
+Unload Me
+
+End Sub
+
+
+Private Sub cmdRefresh_Click()
+Dim x
+Dim y
+    For x = 0 To Me.ListBox1.ListCount - 1
+        If Me.ListBox1.Selected(x) Then Me.ListBox1.Selected(x) = False
+    Next x
+    
+    For y = 0 To Me.ListBox2.ListCount - 1
+        If Me.ListBox2.Selected(y) Then Me.ListBox2.Selected(y) = False
+    Next y
+    
+
+
+End Sub
+
+Private Sub CommandButton1_Click()
+Dim x As String
+Dim y As Range
+Dim erow As Range
+
+Me.TextBox3.SetFocus
+x = Me.TextBox3.Value
+' erow = ThisWorkbook.Sheets("Sheet1").Range("A" & Rows.Count).End(xlUp).Offset(1)
+
+If TextBox3 = "" Then
+    Exit Sub
+Else
+    Range("A" & Rows.Count).End(xlUp).Offset(1, 0) = x
+    Range("A" & Rows.Count).End(xlUp).Offset(0, 1) = "Base"
+
+End If
+
+Me.TextBox3.SetFocus
+TextBox3 = ""
+End Sub
+
+Private Sub ListBox1_Click()
+
+Dim x As String
+Dim y As Long
+Dim myVar As String
+
+
+Me.TextBox2.SetFocus
+
+m = Me.ListBox2.ListIndex
+
+    If m > -1 Then Me.ListBox2.Selected(m) = False
+
+y = Me.ListBox1.ListIndex
+
+x = Me.ListBox1.List(y, 0)
+
+myVar = x
+
+If Me.TextBox1.Value = "" Then
+Me.TextBox1.Value = x
+Else
+Me.TextBox1.Value = Me.TextBox1.Value & "|" & myVar
+End If
+
+
+x = ""
+
+
+
+End Sub
+
+Private Sub ListBox2_Click()
+Dim x As String
+Dim y As Long
+Dim myVar As String
+
+Me.TextBox2.SelStart = 0
+Me.TextBox2.SelLength = Len(TextBox2.Text)
+Me.TextBox2.SetFocus
+
+y = Me.ListBox2.ListIndex
+
+x = Me.ListBox2.List(y, 0)
+
+myVar = x
+
+If Me.TextBox1.Value = "" Then
+Me.TextBox1.Value = x
+Else
+Me.TextBox1.Value = Me.TextBox1.Value & "|" & myVar
+End If
+
+
+x = ""
+
+
+
+
+End Sub
+
+Private Sub TextBox2_Change()
+Dim y
+
+y = Me.ListBox1.ListIndex
+
+    If y > -1 Then Me.ListBox1.Selected(y) = False
+
+
+Me.ListBox2.Clear
+   
+Me.TextBox2 = Format(StrConv(Me.TextBox2, vbLowerCase))
+     
+     Dim sh As Worksheet
+     Set sh = Sheets("Sheet1")
+     Dim i As Long
+     Dim j As Long
+     Dim p As Long
+     Me.ListBox2.Clear
+     TextBox2.SetFocus
+     For i = 5 To sh.Range("D" & Rows.Count).End(xlUp).Row
+         For x = 1 To Len(sh.Cells(i, 4))
+         p = Me.TextBox2.TextLength
+     
+             If LCase(Mid(sh.Cells(i, 4), x, p)) = Me.TextBox2 And Me.TextBox2 <> "" Then
+                 Me.ListBox2.AddItem sh.Cells(i, 4)
+             End If
+         Next x
+     Next i
+
+End Sub
+

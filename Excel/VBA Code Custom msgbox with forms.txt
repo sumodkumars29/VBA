@@ -1,0 +1,84 @@
+MsgBox("Do you really wish to quit this program ?", vbOKCancel + vbQuestion, "Confirmation")
+
+
+Option Explicit
+Public Function MsgQuestion(Msg As String, Title As String, FirstButton As String, SecondButton As String) As String
+With frmMsgQuestion
+    .lblTitle.Caption = Title
+    .lblMessage.Caption = Msg
+    .cmdReturn(0).Caption = FirstButton
+    .cmdReturn(1).Caption = SecondButton
+    '.Image1(0).Picture = .imglstMessage.ListImages(2).Picture
+    '.image2(1).Picture = .imglstMessage.ListImages(3).Picture
+    .Show vbModal
+        DoEvents
+        MsgQuestion = .Tag
+        Unload frmMsgQuestion
+End With
+End Function
+Public Function MsgCustom(Msg As String, Title As String, FirstButton As String, SecondButton As String) As String
+'With frmMsgCustom
+    '.lblTitle.Caption = Title
+    '.lblMessage.Caption = Msg
+    '.cmdReturn(0).Caption = FirstButton
+    '.cmdReturn(1).Caption = SecondButton
+    '.image1(0).Picture = .imglstMessage.ListImages(2).Picture
+    '.image2(1).Picture = .imglstMessage.ListImages(3).Picture
+    '.Show vbModal
+        'DoEvents
+        'MsgCustom = .Tag
+        'Unload frmMsgCustom
+'End With
+End Function
+Public Function MsgYesNo(Msg As String, Title As String, FirstButton As String, SecondButton As String) As String
+'With frmMsgYesNo
+    '.lblTitle.Caption = Title
+    '.lblMessage.Caption = Msg
+    '.cmdReturn(0).Caption = FirstButton
+    '.cmdReturn(1).Caption = SecondButton
+    '.image1(0).Picture = .imglstMessage.ListImages(2).Picture
+    '.image2(1).Picture = .imglstMessage.ListImages(3).Picture
+    '.Show vbModal
+        'DoEvents
+        'MsgYesNo = .Tag
+        'Unload frmMsgYesNo
+'End With
+End Function
+Public Function MsgOkOnly(Msg As String, Title As String, FirstButton As String, SecondButton As String) As String
+With frmMsgOkOnly
+    .lblTitle.Caption = Title
+    .lblMessage.Caption = Msg
+    .cmdReturn(0).Caption = FirstButton
+    '.cmdReturn(1).Caption = SecondButton
+    '.image1(0).Picture = .imglstMessage.ListImages(2).Picture
+    '.image2(1).Picture = .imglstMessage.ListImages(3).Picture
+    .Show vbModal
+        DoEvents
+        MsgOkOnly = .Tag
+        Unload frmMsgOkOnly
+End With
+End Function
+Public Function MsgOkCancel(Msg As String, Title As String, FirstButton As String, SecondButton As String) As String
+'With frmMsgOkCancel
+    '.lblTitle.Caption = Title
+    '.lblMessage.Caption = Msg
+    '.cmdReturn(0).Caption = FirstButton
+    '.cmdReturn(1).Caption = SecondButton
+    '.image1(0).Picture = .imglstMessage.ListImages(2).Picture
+    '.image2(1).Picture = .imglstMessage.ListImages(3).Picture
+    '.Show vbModal
+        'DoEvents
+        'MsgOkCancel = .Tag
+       ' Unload frmMsgOkCancel
+'End With
+End Function
+
+
+
+Private Sub cmdReturn_Click(Index As Integer)
+frmMsgOkCancel.Hide
+frmMsgOkCancel.Tag = cmdReturn(Index).Caption
+End Sub
+
+Dim strMessage As String
+strMessage = MsgQuestion("This Is My Own MessageBox. Do You Like It?", "My Message", "Ok, I Like It", "No, I Hate It")
